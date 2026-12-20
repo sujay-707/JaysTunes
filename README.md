@@ -1,13 +1,15 @@
 # JaysTunes
 
-JaysTunes is a simple music player website built using HTML, CSS and JavaScript. It allows users to listen to music, search for songs and manage their favourite tracks.
+JaysTunes is a simple music player website built using HTML, CSS and JavaScript, with the help of GPT during development. It allows users to listen to music, search for demo songs and manage their favourite tracks.
+
+**Live Website:** https://jays-tunes.netlify.app/
 
 ## Features
 
 - Play and pause music
 - Next and previous song controls
 - Volume and playback controls
-- Search songs
+- Search for songs
 - Filter songs by mood
 - Like favourite songs
 - Create playlists
@@ -20,9 +22,7 @@ JaysTunes is a simple music player website built using HTML, CSS and JavaScript.
 - HTML5
 - CSS3
 - JavaScript
-- Local Storage
-- YouTube IFrame Player API
-
+- GPT-assisted development
 
 ## How to Run
 
