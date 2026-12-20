@@ -1,0 +1,1095 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="JaysTunes - Discover music, explore playlists and enjoy your favourite songs.">
+
+    <title>JaysTunes | Your Music, Your World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <a href="#home" class="brand-logo">
+
+                    <span class="brand-icon">
+                        <i class="fa-solid fa-play"></i>
+                    </span>
+
+                    <span>
+                        Jays<span class="brand-highlight">Tunes</span>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <a href="#home" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="#discover" class="nav-link">
+                    <i class="fa-regular fa-compass"></i>
+                    <span>Discover</span>
+                </a>
+
+                <a href="#recentlyPlayed" class="nav-link">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Recently Played</span>
+                </a>
+
+                <a href="#aiAssistant" class="nav-link">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Assistant</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-divider"></div>
+
+
+            <!-- LIBRARY -->
+            <div class="library-heading">
+
+                <h3>Your Library</h3>
+
+                <button id="createPlaylistBtn"
+                    class="sidebar-icon-btn"
+                    aria-label="Create playlist"
+                    title="Create playlist">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="sidebar-playlists">
+
+                <button class="sidebar-playlist"
+                    id="likedSongsShortcut">
+
+                    <div class="playlist-mini-icon liked-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div>
+                        <strong>Liked Music</strong>
+                        <small>Your favourite songs</small>
+                    </div>
+
+                </button>
+
+
+                <button class="sidebar-playlist"
+                    id="queueShortcut">
+
+                    <div class="playlist-mini-icon">
+                        <i class="fa-solid fa-list"></i>
+                    </div>
+
+                    <div>
+                        <strong>Play Queue</strong>
+                        <small>Your upcoming songs</small>
+                    </div>
+
+                </button>
+
+
+                <div id="userPlaylists"></div>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <a href="#home">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="home">
+
+            <!-- HEADER -->
+            <header class="top-header">
+
+                <div class="header-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search songs, albums, artists..."
+                        autocomplete="off"
+                        aria-label="Search music">
+
+                    <button
+                        id="searchClearBtn"
+                        class="search-clear"
+                        aria-label="Clear search">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <button
+                        class="header-icon-btn"
+                        id="queueBtn"
+                        aria-label="Open queue"
+                        title="Queue">
+
+                        <i class="fa-solid fa-list-ul"></i>
+
+                    </button>
+
+
+                    <button
+                        class="profile-btn"
+                        aria-label="Profile">
+
+                        <i class="fa-solid fa-user"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+
+
+                <!-- MOOD FILTERS -->
+                <section class="mood-section">
+
+                    <div class="mood-filters">
+
+                        <button class="mood-chip active"
+                            data-genre="all">All</button>
+
+                        <button class="mood-chip"
+                            data-genre="feel-good">Feel good</button>
+
+                        <button class="mood-chip"
+                            data-genre="relax">Relax</button>
+
+                        <button class="mood-chip"
+                            data-genre="romance">Romance</button>
+
+                        <button class="mood-chip"
+                            data-genre="party">Party</button>
+
+                        <button class="mood-chip"
+                            data-genre="electronic">Energize</button>
+
+                        <button class="mood-chip"
+                            data-genre="workout">Workout</button>
+
+                        <button class="mood-chip"
+                            data-genre="sleep">Sleep</button>
+
+                        <button class="mood-chip"
+                            data-genre="focus">Focus</button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- WELCOME -->
+                <section class="welcome-section">
+
+                    <div>
+
+                        <span class="welcome-eyebrow">
+                            YOUR MUSIC. YOUR WORLD.
+                        </span>
+
+                        <h1>
+                            Discover your next favourite song.
+                        </h1>
+
+                        <p>
+                            Music for every mood, every moment and
+                            every version of you.
+                        </p>
+
+                    </div>
+
+                    <a href="#discover" class="explore-button">
+
+                        Explore music
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </section>
+
+
+                <!-- SONG MIXES -->
+                <section class="music-section" id="discover">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                MADE FOR YOU
+                            </span>
+
+                            <h2>Song mixes</h2>
+
+                        </div>
+
+
+                        <div class="section-actions">
+
+                            <button
+                                class="play-all-btn"
+                                id="playAllBtn">
+
+                                <i class="fa-solid fa-play"></i>
+
+                                Play all
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="song-mixes-grid">
+
+                        <article class="mix-item card" data-song="0">
+
+                            <img src="./assets/card1img.jpeg"
+                                alt="Top global songs"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Top Global Songs</h3>
+
+                                <p>Discover worldwide favourites</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Top Global Songs">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="1">
+
+                            <img src="./assets/card2img.png"
+                                alt="Popular hits"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Popular Hits</h3>
+
+                                <p>Your favourite music</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Popular Hits">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="2">
+
+                            <img src="./assets/card3img.png"
+                                alt="Daily mix"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Daily Mix</h3>
+
+                                <p>A mix for your day</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Daily Mix">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="3">
+
+                            <img src="./assets/card4img.png"
+                                alt="Trending music"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Trending Now</h3>
+
+                                <p>Music everyone's enjoying</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Trending Now">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="4">
+
+                            <img src="./assets/card5img.png"
+                                alt="Chill vibes"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Chill Vibes</h3>
+
+                                <p>Slow down and relax</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Chill Vibes">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="5">
+
+                            <img src="./assets/card6img.jpeg"
+                                alt="Fresh music"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Fresh Music</h3>
+
+                                <p>Find something new</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Fresh Music">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="6">
+
+                            <img src="./assets/card1img.jpeg"
+                                alt="Top charts"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Top Charts</h3>
+
+                                <p>Biggest chart favourites</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Top Charts">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="7">
+
+                            <img src="./assets/card7img.png"
+                                alt="Workout beats"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Workout Beats</h3>
+
+                                <p>Energy for your workout</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Workout Beats">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+
+                        <article class="mix-item card" data-song="8">
+
+                            <img src="./assets/card8img.png"
+                                alt="Relax and unwind"
+                                loading="lazy">
+
+                            <div class="mix-details">
+
+                                <h3>Relax &amp; Unwind</h3>
+
+                                <p>Take a peaceful break</p>
+
+                            </div>
+
+                            <button class="mix-play-btn"
+                                aria-label="Play Relax and Unwind">
+
+                                <i class="fa-solid fa-play"></i>
+
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FEATURED PLAYLISTS -->
+                <section class="music-section">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                HANDPICKED FOR YOU
+                            </span>
+
+                            <h2>Featured playlists</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="featured-grid">
+
+                        <article class="featured-card card"
+                            data-song="7">
+
+                            <div class="featured-image">
+
+                                <img src="./assets/card7img.png"
+                                    alt="Workout beats"
+                                    loading="lazy">
+
+                                <button class="featured-play"
+                                    aria-label="Play Workout Beats">
+
+                                    <i class="fa-solid fa-play"></i>
+
+                                </button>
+
+                            </div>
+
+                            <h3>Workout Beats</h3>
+
+                            <p>Power your next workout.</p>
+
+                        </article>
+
+
+                        <article class="featured-card card"
+                            data-song="4">
+
+                            <div class="featured-image">
+
+                                <img src="./assets/card5img.png"
+                                    alt="Chill vibes"
+                                    loading="lazy">
+
+                                <button class="featured-play"
+                                    aria-label="Play Chill Vibes">
+
+                                    <i class="fa-solid fa-play"></i>
+
+                                </button>
+
+                            </div>
+
+                            <h3>Chill Vibes</h3>
+
+                            <p>Relax with your favourite sounds.</p>
+
+                        </article>
+
+
+                        <article class="featured-card card"
+                            data-song="8">
+
+                            <div class="featured-image">
+
+                                <img src="./assets/card8img.png"
+                                    alt="Relax and unwind"
+                                    loading="lazy">
+
+                                <button class="featured-play"
+                                    aria-label="Play Relax and Unwind">
+
+                                    <i class="fa-solid fa-play"></i>
+
+                                </button>
+
+                            </div>
+
+                            <h3>Relax &amp; Unwind</h3>
+
+                            <p>Find your moment of peace.</p>
+
+                        </article>
+
+
+                        <article class="featured-card card"
+                            data-song="3">
+
+                            <div class="featured-image">
+
+                                <img src="./assets/card4img.png"
+                                    alt="Trending music"
+                                    loading="lazy">
+
+                                <button class="featured-play"
+                                    aria-label="Play Trending Now">
+
+                                    <i class="fa-solid fa-play"></i>
+
+                                </button>
+
+                            </div>
+
+                            <h3>Trending Now</h3>
+
+                            <p>Stay in the music loop.</p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENTLY PLAYED -->
+                <section class="music-section"
+                    id="recentlyPlayedSection">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                YOUR LISTENING HISTORY
+                            </span>
+
+                            <h2>Recently played</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="recentlyPlayed"
+                        class="recently-played-list">
+
+                        <p class="empty-message">
+                            Your recently played songs will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- LIKED SONGS -->
+                <section class="music-section" id="likedSongs">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                YOUR FAVOURITES
+                            </span>
+
+                            <h2>Liked Music</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="likedSongsContainer"
+                        class="recently-played-list">
+
+                        <p class="empty-message">
+                            Songs you like will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AI ASSISTANT INTRODUCTION -->
+                <section class="music-section" id="aiAssistant">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="section-eyebrow">
+                                YOUR MUSIC COMPANION
+                            </span>
+
+                            <h2>JaysTunes Assistant</h2>
+
+                        </div>
+
+                    </div>
+
+                    <p class="empty-message">
+                        Need music recommendations?
+                        Chat with your JaysTunes Assistant.
+                    </p>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="site-footer">
+
+                    <div class="footer-brand">
+                        Jays<span>Tunes</span>
+                    </div>
+
+                    <p>Your Music. Your World.</p>
+
+                    <p>
+                        © 2026 JaysTunes. All rights reserved.
+                    </p>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+
+        <!-- BOTTOM MUSIC PLAYER -->
+        <footer class="music-player">
+
+            <!-- CURRENT SONG -->
+            <div class="player-song-info">
+
+                <img
+                    src="./assets/card1img.jpeg"
+                    alt="Current song artwork"
+                    id="currentSongImage"
+                    class="current-song-img">
+
+                <div class="current-song-details">
+
+                    <h4 id="currentSongTitle">
+                        Select a song
+                    </h4>
+
+                    <p id="currentSongArtist">
+                        JaysTunes
+                    </p>
+
+                </div>
+
+                <button
+                    class="player-like-btn"
+                    id="likeBtn"
+                    aria-label="Like song">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- PLAYER CONTROLS -->
+            <div class="player-center">
+
+                <div class="player-controls">
+
+                    <button
+                        class="control-btn"
+                        id="shuffleBtn"
+                        aria-label="Shuffle"
+                        title="Shuffle">
+
+                        <i class="fa-solid fa-shuffle"></i>
+
+                    </button>
+
+
+                    <button
+                        class="control-btn"
+                        id="previousBtn"
+                        aria-label="Previous song"
+                        title="Previous">
+
+                        <i class="fa-solid fa-backward-step"></i>
+
+                    </button>
+
+
+                    <button
+                        class="main-play-btn"
+                        id="playBtn"
+                        aria-label="Play">
+
+                        <i class="fa-solid fa-play"></i>
+
+                    </button>
+
+
+                    <button
+                        class="control-btn"
+                        id="nextBtn"
+                        aria-label="Next song"
+                        title="Next">
+
+                        <i class="fa-solid fa-forward-step"></i>
+
+                    </button>
+
+
+                    <button
+                        class="control-btn"
+                        id="repeatBtn"
+                        aria-label="Repeat"
+                        title="Repeat">
+
+                        <i class="fa-solid fa-repeat"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+                <div class="player-progress">
+
+                    <span id="currentTime">0:00</span>
+
+                    <input
+                        type="range"
+                        id="progressBar"
+                        class="progress-bar"
+                        min="0"
+                        max="100"
+                        value="0"
+                        aria-label="Song progress">
+
+                    <span id="totalTime">0:00</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- VOLUME AND QUEUE -->
+            <div class="player-extra-controls">
+
+                <button
+                    class="control-btn"
+                    id="muteBtn"
+                    aria-label="Mute">
+
+                    <i class="fa-solid fa-volume-high"></i>
+
+                </button>
+
+                <input
+                    type="range"
+                    id="volumeBar"
+                    class="volume-bar"
+                    min="0"
+                    max="100"
+                    value="70"
+                    aria-label="Volume">
+
+                <button
+                    class="control-btn"
+                    id="queueBtn"
+                    aria-label="Queue">
+
+                    <i class="fa-solid fa-list"></i>
+
+                </button>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- AUDIO PLAYER -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+
+    <!-- =====================================
+         JAYSTUNES AI ASSISTANT CHAT
+    ====================================== -->
+
+    <button
+        id="aiChatToggle"
+        class="ai-chat-toggle"
+        aria-label="Open JaysTunes Assistant"
+        aria-expanded="false"
+        aria-controls="aiChatPanel">
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+    </button>
+
+
+    <section
+        class="ai-chat-panel"
+        id="aiChatPanel"
+        aria-label="JaysTunes Assistant"
+        hidden>
+
+        <!-- CHAT HEADER -->
+        <header class="ai-chat-header">
+
+            <div class="ai-chat-heading">
+
+                <div class="ai-chat-avatar">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+
+                <div>
+
+                    <h3>JaysTunes Assistant</h3>
+
+                    <span>
+                        Your music companion
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="aiChatClose"
+                class="ai-chat-close"
+                aria-label="Close chat">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </header>
+
+
+        <!-- CHAT MESSAGES -->
+        <div
+            class="ai-chat-messages"
+            id="aiChatMessages"
+            aria-live="polite"
+            aria-relevant="additions">
+
+            <div class="ai-message bot-message">
+
+                Hey there! 👋
+
+                <br><br>
+
+                Welcome to JaysTunes!
+
+                I'm your music companion. I can help you discover music
+                based on your mood, activity and favourite genres.
+
+                <br><br>
+
+                What are you in the mood for today? 🎧
+
+            </div>
+
+        </div>
+
+
+        <!-- SUGGESTED QUESTIONS -->
+        <div class="ai-suggestions">
+
+            <button
+                type="button"
+                class="ai-suggestion"
+                data-question="Recommend relaxing music">
+
+                <i class="fa-solid fa-leaf"></i>
+                Relaxing music
+
+            </button>
+
+
+            <button
+                type="button"
+                class="ai-suggestion"
+                data-question="Suggest workout music">
+
+                <i class="fa-solid fa-dumbbell"></i>
+                Workout
+
+            </button>
+
+
+            <button
+                type="button"
+                class="ai-suggestion"
+                data-question="Suggest music for studying">
+
+                <i class="fa-solid fa-book"></i>
+                Study music
+
+            </button>
+
+        </div>
+
+
+        <!-- CHAT INPUT -->
+        <form
+            class="ai-chat-form"
+            id="aiChatForm">
+
+            <input
+                type="text"
+                id="aiChatInput"
+                placeholder="Ask me about music..."
+                autocomplete="off"
+                maxlength="300"
+                aria-label="Type your music question"
+                required>
+
+            <button
+                type="submit"
+                aria-label="Send message">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+            </button>
+
+        </form>
+
+
+        <div class="ai-chat-disclaimer">
+            Demo assistant · Predefined responses
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT MODULES -->
+    <script src="./data/songs.js"></script>
+
+    <script src="./js/modules/storage.js"></script>
+    <script src="./js/modules/search.js"></script>
+    <script src="./js/modules/player.js"></script>
+    <script src="./js/modules/playlists.js"></script>
+    <script src="./js/modules/youtube-player.js"></script>
+
+    <!-- AI ASSISTANT -->
+    <script src="./js/modules/ai-assistant.js"></script>
+
+    <!-- MAIN APPLICATION -->
+    <script src="./js/script.js"></script>
+
+</body>
+
+</html>
